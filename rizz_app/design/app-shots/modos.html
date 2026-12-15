@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIZZ · Modos comprador / vendedor</title>
+<style>
+  :root {
+    --canvas: #f6f1e7;
+    --ink: #141414;
+    --orange: #ff6b00;
+    --muted: #6b675f;
+    --line: #e4ddd0;
+    --card: #fffdf8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 48px 32px 64px;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: "Manrope", "Segoe UI", system-ui, sans-serif;
+  }
+  header { max-width: 1180px; margin: 0 auto 36px; }
+  .eyebrow {
+    font-size: 11px; font-weight: 800; letter-spacing: 2.4px;
+    color: var(--orange); text-transform: uppercase;
+  }
+  h1 {
+    margin: 10px 0 8px;
+    font-family: "Sora", "Segoe UI", system-ui, sans-serif;
+    font-size: clamp(28px, 4vw, 46px);
+    line-height: 1.04;
+    letter-spacing: -1.6px;
+  }
+  header p { margin: 0; max-width: 760px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+  .section-title {
+    max-width: 1180px; margin: 44px auto 18px;
+    font-family: "Sora", "Segoe UI", system-ui, sans-serif;
+    font-size: 13px; font-weight: 800; letter-spacing: 1.6px;
+    text-transform: uppercase; color: var(--muted);
+    border-top: 1px solid var(--line); padding-top: 18px;
+  }
+  .grid {
+    max-width: 1180px; margin: 0 auto;
+    display: grid; gap: 26px;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
+  figure { margin: 0; }
+  .frame {
+    padding: 7px;
+    background: var(--ink);
+    border-radius: 26px;
+    box-shadow: 0 18px 44px rgba(20, 20, 20, .16);
+  }
+  .frame img {
+    display: block; width: 100%; height: auto;
+    border-radius: 20px;
+  }
+  figcaption { padding: 12px 6px 0; }
+  figcaption b {
+    display: block; font-family: "Sora", "Segoe UI", system-ui, sans-serif;
+    font-size: 13.5px; letter-spacing: -.2px;
+  }
+  figcaption span { display: block; margin-top: 3px; color: var(--muted); font-size: 11.5px; line-height: 1.45; }
+  footer {
+    max-width: 1180px; margin: 44px auto 0; padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 11.5px;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">RIZZ · v1.7.0</div>
+    <h1>Uma conta.<br>Dois modos.</h1>
+    <p>
+      O vendedor compra e vende na mesma conta, sem logout. O modo ativo vive no
+      Perfil e no avatar do vendedor; cruzar para a área do outro modo mostra um
+      gate explícito, nunca um redirecionamento silencioso. Nesta versão o
+      lançamento passou a ser claro, com o “r” a aparecer sozinho antes de a
+      palavra “rizz” se formar, e a entrada ganhou três fluxos reais: Google e
+      Apple abrem contas locais do provedor sem passar pelo telefone, e o
+      telefone continua no seu sheet.
+    </p>
+  </header>
+
+  <div class="section-title">Identidade e modos</div>
+  <div class="grid">
+    <figure>
+      <div class="frame"><img src="splash-r.png" alt="Splash com apenas o r"></div>
+      <figcaption><b>Lançamento · o r</b><span>Fundo de papel com linhas topográficas; o “r” e o ponto laranja aparecem primeiro.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="splash.png" alt="Splash com o logótipo rizz completo"></div>
+      <figcaption><b>Lançamento · rizz</b><span>As letras formam-se por ordem e o logótipo fica completo antes do roteamento.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="mode-profile.png" alt="Perfil com pill Mudar para vendedor"></div>
+      <figcaption><b>Perfil · pill de modo</b><span>Comprador com loja ativa: um toque abre o modo vendedor.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="gate-buyer-mode.png" alt="Gate Estás em modo vendedor"></div>
+      <figcaption><b>Gate · voltar a comprador</b><span>Vendedor numa rota de compra: troca no local, sem perder o URL.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="gate-no-store.png" alt="Gate Abre a tua loja"></div>
+      <figcaption><b>Gate · sem loja</b><span>Conta compradora que tenta /seller é convidada a abrir loja.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="login.png" alt="Entrada única da RIZZ"></div>
+      <figcaption><b>Entrar · entrada única</b><span>Google e Apple em destaque, telefone como botão, termos no rodapé.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="auth-preview-last.png" alt="Entrada com etiqueta do último método"></div>
+      <figcaption><b>Entrar · última entrada</b><span>A etiqueta lembra o último método usado neste dispositivo.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="auth-preview-sheet.png" alt="Sheet de telefone"></div>
+      <figcaption><b>Entrar · telefone</b><span>O formulário vive só no sheet; “Continuar” entra ou cria a conta com esse número.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="seller-onboarding.png" alt="Criar loja"></div>
+      <figcaption><b>Onboarding · criar loja</b><span>Nome, capa, descrição e localização; a loja fica ativa de imediato.</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="section-title">Compra</div>
+  <div class="grid">
+    <figure>
+      <div class="frame"><img src="cart.png" alt="Carrinho agrupado por loja"></div>
+      <figcaption><b>Carrinho · sem ruído</b><span>Morada, entrega, cupão e total em linhas de texto, sem ícones repetidos.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="product.png" alt="Detalhe de produto"></div>
+      <figcaption><b>Produto · decisão</b><span>Galeria, avaliações, cor e tamanho antes de acrescentar ao carrinho.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="checkout-wallet.png" alt="Checkout com Saldo RIZZ selecionado"></div>
+      <figcaption><b>Checkout · Saldo RIZZ</b><span>Débito real da carteira, saldo visível e transação registada.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="checkout-own-store.png" alt="Checkout bloqueado por auto-compra"></div>
+      <figcaption><b>Checkout · auto-compra</b><span>Artigos da própria loja sinalizados e pagamento desativado.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="notifications.png" alt="Notificações da loja"></div>
+      <figcaption><b>Notificações · audiência</b><span>O centro separa comprador e vendedor e abre a rota certa.</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="section-title">Venda</div>
+  <div class="grid">
+    <figure>
+      <div class="frame"><img src="seller.png" alt="Resumo do vendedor"></div>
+      <figcaption><b>Resumo · estado real</b><span>Receita, stock, pedidos a preparar e loja aberta/fechada persistidos.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="seller-orders.png" alt="Pedidos do vendedor"></div>
+      <figcaption><b>Pedidos · a mesma encomenda</b><span>O pedido do comprador chega aqui com estados por loja.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="seller-finance.png" alt="Finanças da loja"></div>
+      <figcaption><b>Finanças · derivadas das encomendas</b><span>Receita, valores em curso e disponível para levantamento.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="seller-products.png" alt="Inventário do vendedor"></div>
+      <figcaption><b>Produtos · inventário</b><span>Stock, estado e ações por peça, com pesquisa e filtros por estado.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="new-product.png" alt="Novo produto"></div>
+      <figcaption><b>Produto novo · fotos reais</b><span>Fotos do telefone, capa, preço e stock; pelo menos uma foto é obrigatória.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="seller-store.png" alt="Loja do vendedor"></div>
+      <figcaption><b>Loja · gestão real</b><span>Capa, nome, descrição e localização da loja criada pela conta.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="seller-shipping.png" alt="Envio e entregas"></div>
+      <figcaption><b>Envio e entregas</b><span>Taxa base real, entrega grátis, recolha na loja e zonas com preço e prazo.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="seller-promotions.png" alt="Cupões e promoções"></div>
+      <figcaption><b>Cupões e promoções</b><span>Campanhas por loja que compradores aplicam no carrinho; pausar desliga o código.</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="section-title">Conta e consistência</div>
+  <div class="grid">
+    <figure>
+      <div class="frame"><img src="profile.png" alt="Perfil do comprador"></div>
+      <figcaption><b>Perfil · texto e chevron</b><span>Hero sem medalha, carteira e endereço sem ícones, menu agrupado.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="settings.png" alt="Definições"></div>
+      <figcaption><b>Definições · estados legíveis</b><span>Linhas sem ícones, switches com contraste e versão estática.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="wallet.png" alt="Carteira RIZZ"></div>
+      <figcaption><b>Carteira · saldo e histórico</b><span>Mini-stats, transações e carregamento sem símbolos decorativos.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="order-detail.png" alt="Detalhe da encomenda"></div>
+      <figcaption><b>Encomenda · acompanhamento</b><span>Estado, timeline, artigos, entrega e pagamento numa só leitura.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="help.png" alt="Ajuda"></div>
+      <figcaption><b>Ajuda · suporte</b><span>Contactos, encomendas recentes e FAQ sem recibos repetidos.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="favorites.png" alt="Favoritos"></div>
+      <figcaption><b>Favoritos · seleção</b><span>Cartões sem loja duplicada; só o coração e os filtros ficam.</span></figcaption>
+    </figure>
+  </div>
+
+  <footer>
+    Capturas de 15/12/2026 · 390 × 844 · build web 1.7.0+11 · testes 55/55 · flutter analyze limpo.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIZZ — Proposta de UI/UX v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<style>
+@font-face{font-family:'Sora';src:url('/assets/fonts/Sora.ttf') format('truetype');font-weight:100 800;font-style:normal;font-display:swap}
+@font-face{font-family:'Manrope';src:url('/assets/fonts/Manrope.ttf') format('truetype');font-weight:200 800;font-style:normal;font-display:swap}
+
+:root{
+  --canvas:#F4F0E6; --canvas-deep:#EDE7D9; --surface:#FBF8F1; --card:#FFFFFF;
+  --ink:#0C1310; --ink-soft:#1A211D;
+  --muted:#5F5A50; --muted-2:#6B665B; --muted-3:#8A8578;
+  --orange:#F26B0F; --orange-text:#B34A00; --orange-soft:#FCE8D7;
+  --green:#14503B; --green-soft:#E3EFE7; --blue:#2C5D8F; --blue-soft:#E7EFF7;
+  --danger:#B3261E; --danger-soft:#F9E5E2;
+  --line:#E6DFD0; --sand:#E9E2D3; --image-bg:#E7E1D4;
+  --r-card:20px; --r-panel:24px; --r-btn:16px;
+  --shadow:0 10px 30px rgba(12,19,16,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#E9E3D6;color:var(--ink);font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;border:0;cursor:pointer}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:22px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-feature-settings:'liga';-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+.ms.fill{font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24}
+
+/* ---------- board ---------- */
+.board{max-width:1440px;margin:0 auto;padding:54px 44px 76px}
+.board-header{display:flex;justify-content:space-between;gap:40px;align-items:flex-start;margin-bottom:26px}
+.kicker{font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--orange-text)}
+.board-title{font-family:'Sora';font-size:44px;line-height:1.05;letter-spacing:-1.8px;font-weight:800;margin:10px 0 10px;max-width:880px}
+.board-sub{font-size:14px;line-height:1.5;color:var(--muted);max-width:760px;margin:0}
+.stamp{width:92px;height:92px;border-radius:50%;background:var(--ink);color:var(--canvas);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Sora';font-weight:800;font-size:20px;letter-spacing:2px;flex:none;box-shadow:var(--shadow)}
+.stamp span{font-family:'Manrope';font-size:9px;font-weight:700;letter-spacing:2.4px;color:#BDB6A7;margin-top:2px}
+
+.ds{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px 26px;display:grid;grid-template-columns:1.15fr 1fr 1.15fr;gap:34px;margin-bottom:40px}
+.ds h4{margin:0 0 12px;font-family:'Sora';font-size:13px;letter-spacing:-.2px;font-weight:700}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:42px}
+.sw i{display:block;height:34px;border-radius:9px;border:1px solid rgba(12,19,16,.08)}
+.sw b{display:block;font-size:8.5px;letter-spacing:.2px;font-weight:700;color:var(--muted);margin-top:5px;text-transform:uppercase}
+.type-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.type-row:last-child{border-bottom:0}
+.type-row span{font-size:10px;font-weight:700;color:var(--muted-2);white-space:nowrap}
+.comp-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mini-btn{height:34px;padding:0 14px;border-radius:10px;background:var(--orange);color:var(--ink);font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;gap:6px}
+.mini-btn.dark{background:var(--ink);color:var(--canvas)}
+.mini-btn.out{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.mini-chip{height:30px;padding:0 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.mini-chip.on{background:var(--ink);color:var(--canvas);border-color:var(--ink)}
+.mini-input{height:36px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;padding:0 10px;font-size:10.5px;color:var(--muted);gap:6px;width:150px}
+.mini-badge{font-size:8.5px;font-weight:800;letter-spacing:.4px;padding:4px 7px;border-radius:999px;background:var(--green-soft);color:var(--green)}
+
+.screens{display:grid;grid-template-columns:repeat(3,406px);gap:44px 34px;justify-content:center}
+.mock{display:flex;flex-direction:column;gap:16px}
+.phone{width:406px;height:860px;background:var(--ink);border-radius:48px;padding:8px;box-shadow:0 30px 60px rgba(12,19,16,.20),0 1px 0 rgba(255,255,255,.35) inset;position:relative;flex:none}
+.phone-inner{width:390px;height:844px;border-radius:40px;overflow:hidden;background:var(--canvas);position:relative}
+.notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:102px;height:24px;background:#000;border-radius:20px;z-index:30}
+.app{height:100%;display:flex;flex-direction:column;background:var(--canvas);position:relative;overflow:hidden}
+.statusbar{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:12px;font-weight:800;letter-spacing:-.2px;color:var(--ink);position:relative;z-index:20}
+.statusbar .sb-icons{display:flex;align-items:center;gap:4px}
+.statusbar .ms{font-size:14px}
+.content{flex:1;overflow:hidden;position:relative}
+.nav{height:74px;flex:none;background:var(--surface);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;padding:0 6px 10px;position:relative;z-index:10}
+.nav-item{width:64px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9.5px;font-weight:700;color:var(--muted);letter-spacing:-.1px}
+.nav-item .nav-ico{width:42px;height:28px;border-radius:999px;display:flex;align-items:center;justify-content:center;transition:.2s}
+.nav-item .ms{font-size:21px}
+.nav-item.active{color:var(--ink)}
+.nav-item.active .nav-ico{background:var(--orange)}
+.nav-badge{position:absolute;top:-4px;right:8px;min-width:16px;height:16px;border-radius:999px;background:var(--ink);color:var(--canvas);font-size:8.5px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--surface);padding:0 3px}
+
+.caption{padding:0 2px}
+.cap-top{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.cap-num{font-family:'Sora';font-size:12px;font-weight:800;color:var(--orange-text)}
+.cap-title{font-family:'Sora';font-size:17px;font-weight:700;letter-spacing:-.4px}
+.cap-tag{margin-left:auto;font-size:8.5px;font-weight:800;letter-spacing:.5px;padding:3px 7px;border-radius:999px;background:var(--danger-soft);color:var(--danger)}
+.cap-tag.p1{background:var(--orange-soft);color:var(--orange-text)}
+.caption ul{margin:0;padding-left:16px;color:var(--muted);font-size:11.5px;line-height:1.45}
+.caption li{margin:2px 0}
+
+.footer-note{margin-top:44px;border-top:1px solid #D8D0BF;padding-top:22px;display:flex;gap:26px;align-items:flex-start;justify-content:space-between}
+.footer-note p{margin:0;font-size:12px;line-height:1.5;color:var(--muted);max-width:760px}
+.footer-note b{color:var(--ink)}
+.next-pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:520px}
+.next-pills span{font-size:9.5px;font-weight:700;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid #D8D0BF;color:var(--muted)}
+
+/* ---------- shared UI ---------- */
+.row{display:flex;align-items:center}
+.col{display:flex;flex-direction:column}
+.between{justify-content:space-between}
+.center{justify-content:center}
+.gap4{gap:4px}.gap5{gap:5px}.gap6{gap:6px}.gap7{gap:7px}.gap8{gap:8px}.gap10{gap:10px}.gap12{gap:12px}.gap14{gap:14px}.gap16{gap:16px}
+.pad20{padding-left:20px;padding-right:20px}
+.muted{color:var(--muted)}
+.muted2{color:var(--muted-2)}
+.h1{font-family:'Sora';font-size:30px;line-height:1.06;letter-spacing:-1.1px;font-weight:800;margin:0}
+.h2{font-family:'Sora';font-size:20px;line-height:1.15;letter-spacing:-.5px;font-weight:700;margin:0}
+.h3{font-family:'Sora';font-size:16px;line-height:1.2;letter-spacing:-.3px;font-weight:700;margin:0}
+.body{font-size:14px;line-height:1.45;font-weight:500}
+.small{font-size:12px;line-height:1.4;font-weight:500;color:var(--muted)}
+.micro{font-size:10.5px;line-height:1.2;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted-2)}
+.price{font-family:'Sora';font-size:16px;line-height:1.2;letter-spacing:-.4px;font-weight:800}
+.link{font-size:12px;font-weight:800;color:var(--orange-text);text-decoration:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:8px 12px;font-size:11px;font-weight:800;line-height:1}
+.chip{display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--canvas)}
+.btn{height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:800;letter-spacing:-.2px;width:100%}
+.btn .ms{font-size:20px}
+.btn-primary{background:var(--orange);color:var(--ink)}
+.btn-dark{background:var(--ink);color:var(--canvas)}
+.btn-outline{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.icon-btn{width:42px;height:42px;border-radius:999px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink);position:relative;flex:none}
+.icon-btn .ms{font-size:21px}
+.icon-btn.dark{background:var(--ink);border-color:var(--ink);color:var(--canvas)}
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:4px 8px;font-size:9px;font-weight:800;letter-spacing:.3px;line-height:1}
+.badge-ink{background:var(--ink);color:var(--canvas)}
+.badge-orange{background:var(--orange);color:var(--ink)}
+.badge-green{background:var(--green-soft);color:var(--green)}
+.badge-red{background:var(--danger-soft);color:var(--danger)}
+.badge-sand{background:var(--sand);color:var(--muted)}
+.input{height:52px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;padding:0 14px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.input .ms{color:var(--muted-2);font-size:20px}
+.divider{height:1px;background:var(--line)}
+.divider-v{width:1px;height:22px;background:var(--line)}
+.avatar{border-radius:50%;background:var(--orange);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Sora';font-weight:800;letter-spacing:-.5px;flex:none}
+.brand{display:flex;align-items:center;gap:7px}
+.brand-r{width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--canvas);display:flex;align-items:center;justify-content:center;font-family:'Sora';font-size:18px;font-weight:800;letter-spacing:-1px}
+.brand-word{font-family:'Sora';font-size:16px;font-weight:800;letter-spacing:2.4px}
+.pcard{width:160px;flex:none}
+.pimg{height:160px;border-radius:18px;background:var(--image-bg);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pimg img{width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(12,19,16,.12))}
+.pimg .fav{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center}
+.pimg .fav .ms{font-size:16px}
+.pname{font-size:12.5px;line-height:1.2;font-weight:800;margin-top:5px;letter-spacing:-.15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pbrand{font-size:8.5px;font-weight:800;letter-spacing:.7px;color:var(--muted-2);margin-top:7px}
+.pprice{font-family:'Sora';font-size:13.5px;font-weight:800;letter-spacing:-.3px;margin-top:4px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.dot{position:absolute;top:9px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--orange);border:1.5px solid var(--card)}
+.home-indicator{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:116px;height:4px;border-radius:999px;background:rgba(12,19,16,.28);z-index:40}
+
+/* ---------- single screen mode ---------- */
+body.single{width:390px;height:844px;overflow:hidden;background:var(--canvas)}
+body.single .board{padding:0;max-width:none;margin:0}
+body.single .board-header,body.single .ds,body.single .caption,body.single .footer-note{display:none}
+body.single .screens{display:block}
+body.single .mock{display:none}
+body.single .mock.selected{display:block}
+body.single .phone{width:390px;height:844px;border-radius:0;padding:0;box-shadow:none;background:transparent}
+body.single .phone-inner{width:390px;height:844px;border-radius:0}
+body.single .notch{display:none}
+
+@media (max-width:1100px){
+  .board{padding:30px 20px}
+  .screens{grid-template-columns:1fr;justify-items:center}
+  .ds{grid-template-columns:1fr}
+  .board-title{font-size:34px}
+}
+</style>
+</head>
+<body>
+<div class="board">
+  <header class="board-header">
+    <div>
+      <div class="kicker">Proposta de UI/UX · v1</div>
+      <h1 class="board-title">RIZZ — uma experiência que cumpre o que promete.</h1>
+      <p class="board-sub">Direção visual e funcional para os 6 ecrãs de maior impacto. Mantém a paleta quente, a Sora e a Manrope; corrige contraste, hierarquia, estados e os fluxos que hoje quebram a confiança.</p>
+    </div>
+    <div class="stamp">RIZZ<span>2026</span></div>
+  </header>
+
+  <section class="ds">
+    <div>
+      <h4>Paleta com contraste real</h4>
+      <div class="swatches">
+        <div class="sw"><i style="background:#F4F0E6"></i><b>Canvas</b></div>
+        <div class="sw"><i style="background:#0C1310"></i><b>Ink</b></div>
+        <div class="sw"><i style="background:#F26B0F"></i><b>Orange</b></div>
+        <div class="sw"><i style="background:#B34A00"></i><b>Orange text</b></div>
+        <div class="sw"><i style="background:#14503B"></i><b>Green</b></div>
+        <div class="sw"><i style="background:#5F5A50"></i><b>Muted</b></div>
+        <div class="sw"><i style="background:#E6DFD0"></i><b>Line</b></div>
+      </div>
+      <div class="small" style="margin-top:10px;font-size:10.5px">Laranja de texto #B34A00 = 4,74:1 no canvas. Muted #5F5A50 = 6,02:1.</div>
+    </div>
+    <div>
+      <h4>Uma escala, não 33</h4>
+      <div class="type-row"><span style="font-family:Sora;font-size:22px;font-weight:800;letter-spacing:-.8px">Display 30</span><span>Sora 800</span></div>
+      <div class="type-row"><span style="font-family:Sora;font-size:15px;font-weight:700">Título 20</span><span>Sora 700</span></div>
+      <div class="type-row"><span style="font-size:12px;font-weight:500">Corpo 14</span><span>Manrope 500</span></div>
+      <div class="type-row"><span style="font-size:10px;font-weight:700;color:#5F5A50">Legenda 12</span><span>Manrope 700</span></div>
+    </div>
+    <div>
+      <h4>Componentes com 48 dp</h4>
+      <div class="comp-row" style="margin-bottom:8px">
+        <span class="mini-btn">Primário <span class="ms" style="font-size:14px">arrow_forward</span></span>
+        <span class="mini-btn dark">Escuro</span>
+        <span class="mini-btn out">Secundário</span>
+      </div>
+      <div class="comp-row" style="margin-bottom:8px">
+        <span class="mini-chip on">Todos</span><span class="mini-chip">Ténis</span><span class="mini-badge">● 9 ativos</span>
+      </div>
+      <div class="comp-row">
+        <span class="mini-input"><span class="ms" style="font-size:15px">search</span> Pesquisar…</span>
+        <span class="mini-badge" style="background:#FCE8D7;color:#B34A00">P0</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="screens">
+
+    <!-- 01 LOGIN -->
+    <figure class="mock" id="mock-login" style="margin:0">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="phone-inner">
+          <div class="app">
+            <div class="statusbar"><span>9:41</span><span class="sb-icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+            <div class="content" style="padding:0 24px">
+              <div class="row" style="padding-top:8px;justify-content:flex-end">
+                <span class="badge badge-sand">MODO DEMO</span>
+              </div>
+              <div style="margin-top:30px">
+                <div class="micro" style="color:var(--orange-text)">Bem-vindo à RIZZ</div>
+                <h1 class="h1" style="margin:9px 0 9px">O teu mundo,<br>num só lugar.</h1>
+                <p class="body muted" style="margin:0">Entra para comprar ou vender. Rápido, local e sem complicações.</p>
+              </div>
+              <div class="row" style="margin-top:22px;background:var(--canvas-deep);border:1px solid var(--line);border-radius:15px;padding:4px">
+                <div style="flex:1;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--muted)"><span class="ms" style="font-size:17px">shopping_bag</span>Cliente</div>
+                <div style="flex:1;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:800;background:var(--ink);color:var(--canvas)"><span class="ms" style="font-size:17px">storefront</span>Vendedor</div>
+              </div>
+              <div style="margin-top:20px">
+                <div class="row between"><span class="micro">Número de telefone</span><span class="badge badge-green"><span class="ms" style="font-size:11px">check_circle</span>válido</span></div>
+                <div class="input row gap8" style="margin-top:7px;border-color:#9DBFAE">
+                  <span style="font-weight:800;color:var(--muted)">+244</span><span class="divider-v"></span><span style="font-weight:800;letter-spacing:.2px">923 000 000</span>
+                  <span class="ms" style="margin-left:auto;color:var(--green);font-size:18px">check_circle</span>
+                </div>
+                <div class="row between" style="margin-top:14px">
+                  <span class="micro">Palavra-passe</span><span class="link">Esqueceste?</span>
+                </div>
+                <div class="input row" style="margin-top:7px">
+                  <span style="letter-spacing:3px;font-size:15px;color:var(--ink)">••••••••</span>
+                  <span class="ms" style="margin-left:auto;color:var(--muted);font-size:19px">visibility</span>
+                </div>
+              </div>
+              <div class="row gap8" style="margin-top:13px;background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:9px 11px">
+                <span class="ms" style="font-size:16px;color:var(--orange-text)">info</span>
+                <span style="font-size:10.5px;font-weight:600;color:var(--muted)"><b style="color:var(--ink)">Demo:</b> 923 000 000 · rizz2026</span>
+                <span class="link" style="margin-left:auto;font-size:10.5px">Preencher</span>
+              </div>
+              <button class="btn btn-primary" style="margin-top:14px">Entrar como vendedor <span class="ms">arrow_forward</span></button>
+              <button class="btn btn-outline" style="margin-top:9px">Explorar sem entrar</button>
+              <div class="row center gap4" style="margin-top:14px"><span class="small">Ainda não tens conta?</span><span class="link">Criar conta</span></div>
+              <div style="text-align:center;margin-top:12px;font-size:10px;line-height:1.4;color:var(--muted-2)">Ao continuar aceitas os <u>Termos</u> e a <u>Privacidade</u>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="caption">
+        <div class="cap-top"><span class="cap-num">01</span><span class="cap-title">Login</span><span class="cap-tag">P0</span></div>
+        <ul><li>Validação inline e autofill em vez de snackbar.</li><li>Papel Cliente/Vendedor com CTA explícito.</li><li>Convidado e links legais com saída real.</li></ul>
+      </figcaption>
+    </figure>
+
+    <!-- 02 HOME -->
+    <figure class="mock" id="mock-home" style="margin:0">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="phone-inner">
+          <div class="app">
+            <div class="statusbar"><span>9:41</span><span class="sb-icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+            <div class="content">
+              <div class="row between pad20" style="padding-top:6px">
+                <div class="pill" style="background:var(--card);border:1px solid var(--line);padding:7px 9px;font-size:10.5px;color:var(--muted)"><span class="ms" style="font-size:15px;color:var(--orange-text)">location_on</span>Talatona, Luanda<span class="ms" style="font-size:15px">expand_more</span></div>
+                <div class="icon-btn" style="width:38px;height:38px"><span class="ms" style="font-size:19px">notifications</span><i class="dot"></i></div>
+              </div>
+              <div class="pad20" style="margin-top:15px">
+                <div class="small">Boa tarde, Isabel.</div>
+                <div class="h1" style="font-size:27px;margin-top:2px">O que procuras hoje?</div>
+              </div>
+              <div class="row gap8 pad20" style="margin-top:14px">
+                <div class="input row gap8" style="flex:1;height:49px;padding:0 12px"><span class="ms" style="font-size:19px">search</span><span style="font-size:12.5px;font-weight:600;color:var(--muted-2)">Sapatilhas, headphones…</span></div>
+                <div class="icon-btn dark" style="width:49px;height:49px;border-radius:14px"><span class="ms" style="font-size:21px">tune</span></div>
+              </div>
+              <div class="row gap8" style="padding:13px 20px 0;overflow:hidden">
+                <span class="chip on" style="height:36px">Todos</span><span class="chip" style="height:36px">Ténis</span><span class="chip" style="height:36px">Moda</span><span class="chip" style="height:36px">Tecnologia</span>
+              </div>
+              <div style="margin:14px 20px 0;height:170px;border-radius:23px;background:linear-gradient(135deg,#1B5B44 0%,#0C1310 78%);position:relative;overflow:hidden;padding:18px;color:var(--canvas)">
+                <div style="position:absolute;right:-34px;top:-48px;width:170px;height:170px;border-radius:50%;background:rgba(242,107,15,.22)"></div>
+                <div class="micro" style="color:#F7C6A3;font-size:9px">Feito em Angola</div>
+                <div class="h2" style="color:var(--canvas);font-size:25px;line-height:1.05;margin-top:6px;max-width:180px">A rua veste RIZZ.</div>
+                <div style="font-size:10.5px;color:#D8D1C2;margin-top:6px">Nova coleção · Verão 2026</div>
+                <div class="pill" style="background:var(--orange);color:var(--ink);margin-top:12px;padding:7px 11px;font-size:10.5px">Ver coleção <span class="ms" style="font-size:15px">arrow_forward</span></div>
+                <img src="/assets/images/products/sneaker-urban-01-1.webp" alt="" style="position:absolute;right:-14px;bottom:-12px;width:180px;transform:rotate(-14deg);filter:drop-shadow(0 16px 18px rgba(0,0,0,.38))">
+              </div>
+              <div class="section-head pad20" style="margin-top:20px"><div class="h2" style="font-size:18px">Escolhidos para ti</div><span class="link">Ver tudo</span></div>
+              <div class="row gap12" style="padding:10px 20px 0;overflow:hidden">
+                <div class="pcard" style="width:148px">
+                  <div class="pimg" style="height:148px"><span class="badge badge-ink" style="position:absolute;top:8px;left:8px;font-size:8px">NOVO</span><div class="fav"><span class="ms">favorite</span></div><img src="/assets/images/products/sneaker-urban-01-1.webp" alt=""></div>
+                  <div class="pbrand">SNEAKER LAB</div><div class="pname">Sapatilha Urban 01</div><div class="pprice">32 500 Kz</div>
+                </div>
+                <div class="pcard" style="width:148px">
+                  <div class="pimg" style="height:148px"><div class="fav"><span class="ms">favorite</span></div><img src="/assets/images/products/headphones-studio-1.webp" alt=""></div>
+                  <div class="pbrand">MIUU TECH</div><div class="pname">Headphones Studio</div><div class="pprice">48 900 Kz</div>
+                </div>
+                <div class="pcard" style="width:148px">
+                  <div class="pimg" style="height:148px"><div class="fav"><span class="ms">favorite</span></div><img src="/assets/images/products/watch-datejust-1.webp" alt=""></div>
+                  <div class="pbrand">HERITAGE</div><div class="pname">Watch Datejust</div><div class="pprice">76 000 Kz</div>
+                </div>
+              </div>
+              <div class="section-head pad20" style="margin-top:18px"><div class="h2" style="font-size:18px">Novidades</div><span class="link">Ver tudo</span></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 20px 0">
+                <div class="pcard" style="width:auto"><div class="pimg" style="height:150px"><div class="fav"><span class="ms">favorite</span></div><img src="/assets/images/products/bag-heshe-1.webp" alt=""></div><div class="pbrand">HESHE</div><div class="pname">Bag Heshe</div><div class="pprice">28 000 Kz</div></div>
+                <div class="pcard" style="width:auto"><div class="pimg" style="height:150px"><div class="fav"><span class="ms">favorite</span></div><img src="/assets/images/products/sunglasses-classic-1.webp" alt=""></div><div class="pbrand">NOIRE</div><div class="pname">Sunglasses Classic</div><div class="pprice">19 500 Kz</div></div>
+              </div>
+            </div>
+            <div class="nav">
+              <div class="nav-item active"><div class="nav-ico"><span class="ms fill">home</span></div><span>Início</span></div>
+              <div class="nav-item"><div class="nav-ico"><span class="ms">search</span></div><span>Explorar</span></div>
+              <div class="nav-item"><div class="nav-ico"><span class="ms">favorite</span></div><span>Favoritos</span></div>
+              <div class="nav-item"><div class="nav-ico" style="position:relative"><span class="ms">shopping_bag</span><span class="nav-badge">2</span></div><span>Carrinho</span></div>
+              <div class="nav-item"><div class="nav-ico"><span class="ms">person</span></div><span>Perfil</span></div>
+            </div>
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="caption">
+        <div class="cap-top"><span class="cap-num">02</span><span class="cap-title">Home</span><span class="cap-tag p1">P1</span></div>
+        <ul><li>Grid responsivo e cartões com hierarquia clara.</li><li>Localização persistida e ligada à entrega.</li><li>Hero editorial, busca e recomendações com ritmo.</li></ul>
+      </figcaption>
+    </figure>
+
+    <!-- 03 PRODUCT -->
+    <figure class="mock" id="mock-product" style="margin:0">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="phone-inner">
+          <div class="app">
+            <div class="statusbar"><span>9:41</span><span class="sb-icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+            <div class="content">
+              <div class="row between" style="padding:2px 16px 7px">
+                <div class="icon-btn" style="width:38px;height:38px"><span class="ms" style="font-size:19px">arrow_back</span></div>
+                <div class="h3" style="font-size:14px">Produto</div>
+                <div class="row gap8"><div class="icon-btn" style="width:38px;height:38px"><span class="ms" style="font-size:19px">ios_share</span></div><div class="icon-btn" style="width:38px;height:38px"><span class="ms" style="font-size:19px">favorite</span></div></div>
+              </div>
+              <div style="margin:0 20px;height:292px;border-radius:24px;background:var(--image-bg);position:relative;overflow:hidden">
+                <img src="/assets/images/products/sneaker-urban-01-1.webp" alt="" style="width:92%;height:92%;object-fit:contain;position:absolute;left:4%;top:4%;filter:drop-shadow(0 18px 18px rgba(12,19,16,.14))">
+                <span class="badge badge-orange" style="position:absolute;left:12px;top:12px">-20%</span>
+                <div class="row gap4" style="position:absolute;bottom:12px;left:0;right:0;justify-content:center">
+                  <span style="width:18px;height:6px;border-radius:999px;background:var(--ink)"></span><span style="width:6px;height:6px;border-radius:999px;background:rgba(12,19,16,.25)"></span><span style="width:6px;height:6px;border-radius:999px;background:rgba(12,19,16,.25)"></span>
+                </div>
+              </div>
+              <div class="pad20" style="margin-top:15px">
+                <div class="micro" style="font-size:9px;color:var(--orange-text)">Sneaker Lab</div>
+                <div class="row between" style="align-items:flex-start;margin-top:5px"><div class="h2" style="font-size:23px;line-height:1.08">Sapatilha<br>Urban 01</div><div style="text-align:right"><div class="price" style="font-size:19px">32 500 Kz</div><div class="small" style="font-size:9.5px;margin-top:2px">3× de 10 834 Kz</div></div></div>
+                <div class="row gap6" style="margin-top:8px"><span class="ms fill" style="font-size:15px;color:var(--orange)">star</span><span class="ms fill" style="font-size:15px;color:var(--orange)">star</span><span class="ms fill" style="font-size:15px;color:var(--orange)">star</span><span class="ms fill" style="font-size:15px;color:var(--orange)">star</span><span class="ms fill" style="font-size:15px;color:var(--orange)">star</span><span class="small" style="font-size:10.5px;margin-left:2px"><b style="color:var(--ink)">4,8</b> · 126 avaliações</span></div>
+                <div class="row between" style="margin-top:16px"><span class="micro">Cor</span><span class="small" style="font-size:10.5px"><b style="color:var(--ink)">Areia</b></span></div>
+                <div class="row gap8" style="margin-top:7px">
+                  <span style="width:28px;height:28px;border-radius:50%;background:#D9C7A8;border:2px solid var(--ink)"></span>
+                  <span style="width:28px;height:28px;border-radius:50%;background:#1C1C1C;border:2px solid transparent"></span>
+                  <span style="width:28px;height:28px;border-radius:50%;background:#E9E2D3;border:2px solid transparent"></span>
+                </div>
+                <div class="row between" style="margin-top:14px"><span class="micro">Tamanho</span><span class="link" style="font-size:10.5px">Guia de tamanhos</span></div>
+                <div class="row gap6" style="margin-top:7px">
+                  <span class="chip" style="height:34px;padding:0 11px;font-size:11px">39</span><span class="chip" style="height:34px;padding:0 11px;font-size:11px">40</span><span class="chip on" style="height:34px;padding:0 11px;font-size:11px">41</span><span class="chip" style="height:34px;padding:0 11px;font-size:11px">42</span><span class="chip" style="height:34px;padding:0 11px;font-size:11px">43</span>
+                </div>
+                <div class="row gap6" style="margin-top:6px"><span class="ms" style="font-size:14px;color:var(--orange-text)">local_fire_department</span><span style="font-size:9.5px;font-weight:800;color:var(--orange-text)">Último par neste tamanho</span></div>
+                <div class="card row gap10" style="margin-top:13px;padding:11px 12px;border-radius:14px">
+                  <span class="ms" style="font-size:19px;color:var(--green)">local_shipping</span>
+                  <div style="flex:1"><div style="font-size:10.5px;font-weight:800">Entrega em Luanda</div><div style="font-size:9.5px;color:var(--muted)">1–3 dias úteis · Grátis acima de 150 000 Kz</div></div>
+                  <span class="ms" style="font-size:17px;color:var(--muted-2)">chevron_right</span>
+                </div>
+              </div>
+            </div>
+            <div style="flex:none;background:var(--surface);border-top:1px solid var(--line);padding:10px 20px 16px">
+              <div class="row gap12">
+                <div><div class="micro" style="font-size:8.5px">Total</div><div class="price" style="font-size:17px">32 500 Kz</div></div>
+                <button class="btn btn-primary" style="flex:1;height:50px;font-size:13px">Adicionar ao carrinho <span class="ms" style="font-size:18px">shopping_bag</span></button>
+              </div>
+            </div>
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="caption">
+        <div class="cap-top"><span class="cap-num">03</span><span class="cap-title">Detalhe do produto</span><span class="cap-tag p1">P1</span></div>
+        <ul><li>Avaliações, variantes e stock no sítio certo.</li><li>Partilha real e link válido, não só snackbar.</li><li>CTA fixo com preço e feedback de adição.</li></ul>
+      </figcaption>
+    </figure>
+
+    <!-- 04 CHECKOUT -->
+    <figure class="mock" id="mock-checkout" style="margin:0">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="phone-inner">
+          <div class="app">
+            <div class="statusbar"><span>9:41</span><span class="sb-icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+            <div class="content">
+              <div class="row between" style="padding:2px 16px 8px"><div class="icon-btn" style="width:38px;height:38px"><span class="ms" style="font-size:19px">arrow_back</span></div><div class="h3" style="font-size:14px">Finalizar compra</div><div style="width:38px"></div></div>
+              <div class="row gap6 pad20" style="margin-top:2px">
+                <div class="row gap5" style="font-size:9.5px;font-weight:800;color:var(--ink)"><span style="width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--canvas);display:flex;align-items:center;justify-content:center;font-size:9px">1</span>Entrega</div>
+                <span style="flex:1;height:1px;background:var(--line)"></span>
+                <div class="row gap5" style="font-size:9.5px;font-weight:700;color:var(--muted-2)"><span style="width:18px;height:18px;border-radius:50%;background:var(--sand);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:9px">2</span>Pagamento</div>
+                <span style="flex:1;height:1px;background:var(--line)"></span>
+                <div class="row gap5" style="font-size:9.5px;font-weight:700;color:var(--muted-2)"><span style="width:18px;height:18px;border-radius:50%;background:var(--sand);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:9px">3</span>Revisão</div>
+              </div>
+              <div class="pad20" style="margin-top:16px">
+                <div class="row between"><span class="h3" style="font-size:14px">Entregar em</span><span class="link" style="font-size:10.5px">Alterar</span></div>
+                <div class="card row gap10" style="margin-top:8px;padding:12px;border-radius:15px">
+                  <span class="ms" style="font-size:20px;color:var(--orange-text)">home</span>
+                  <div style="flex:1"><div class="row gap6"><span style="font-size:11px;font-weight:800">Casa</span><span class="badge badge-green" style="font-size:7.5px;padding:2px 5px">PADRÃO</span></div><div style="font-size:9.5px;line-height:1.35;color:var(--muted);margin-top:2px">Rua 21 de Janeiro, 45 · Talatona<br>Luanda · +244 923 000 000</div></div>
+                  <span class="ms" style="font-size:17px;color:var(--muted-2)">chevron_right</span>
+                </div>
+                <div class="row between" style="margin-top:16px"><span class="h3" style="font-size:14px">Entrega</span><span class="small" style="font-size:9.5px">Luanda</span></div>
+                <div class="row gap8" style="margin-top:8px">
+                  <div style="flex:1;border:1.5px solid var(--ink);border-radius:14px;padding:10px;background:var(--card)"><div class="row between"><span style="font-size:10.5px;font-weight:800">Padrão</span><span class="badge badge-ink" style="font-size:7.5px;padding:2px 5px">1–3 dias</span></div><div style="font-size:9px;color:var(--muted);margin-top:3px">2 500 Kz</div></div>
+                  <div style="flex:1;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--card)"><div class="row between"><span style="font-size:10.5px;font-weight:800">Expresso</span><span class="badge badge-orange" style="font-size:7.5px;padding:2px 5px">Hoje</span></div><div style="font-size:9px;color:var(--muted);margin-top:3px">6 000 Kz</div></div>
+                </div>
+                <div class="row between" style="margin-top:16px"><span class="h3" style="font-size:14px">Pagamento</span><span class="badge badge-green" style="font-size:7.5px"><span class="ms" style="font-size:9px">lock</span>SEGURO</span></div>
+                <div class="card" style="margin-top:8px;border:1.5px solid var(--orange);border-radius:15px;padding:11px 12px">
+                  <div class="row gap8"><span class="ms fill" style="font-size:18px;color:var(--orange)">radio_button_checked</span><span style="font-size:11px;font-weight:800;flex:1">Multicaixa Express</span><span class="ms" style="font-size:18px;color:var(--muted-2)">bolt</span></div>
+                  <div class="input row gap8" style="margin-top:8px;height:38px;border-radius:10px;padding:0 10px;font-size:10.5px"><span style="color:var(--muted)">+244</span><span class="divider-v" style="margin:0 2px"></span><span style="font-weight:800">923 000 000</span><span class="ms" style="margin-left:auto;font-size:15px;color:var(--green)">check_circle</span></div>
+                </div>
+                <div class="card row gap8" style="margin-top:7px;padding:11px 12px;border-radius:15px"><span class="ms" style="font-size:18px;color:var(--muted-2)">radio_button_unchecked</span><span style="font-size:11px;font-weight:700;flex:1">Referência</span><span class="ms" style="font-size:18px;color:var(--muted-2)">receipt_long</span></div>
+                <div class="card row gap8" style="margin-top:7px;padding:11px 12px;border-radius:15px"><span class="ms" style="font-size:18px;color:var(--muted-2)">radio_button_unchecked</span><span style="font-size:11px;font-weight:700;flex:1">Dinheiro na entrega</span><span class="ms" style="font-size:18px;color:var(--muted-2)">payments</span></div>
+                <div class="row gap8" style="margin-top:11px;font-size:9.5px;color:var(--muted)"><span style="width:15px;height:15px;border-radius:4px;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:11px">check</span></span><span>Aceito os <u style="color:var(--orange-text);font-weight:700">Termos</u> e a <u style="color:var(--orange-text);font-weight:700">Privacidade</u>.</span></div>
+                <div class="row between" style="margin-top:13px"><span class="h3" style="font-size:14px">Resumo do pedido</span><span class="small" style="font-size:9.5px">2 artigos</span></div>
+                <div class="card" style="margin-top:7px;padding:9px 12px;border-radius:15px">
+                  <div class="row gap10">
+                    <div style="width:34px;height:34px;border-radius:10px;background:var(--image-bg);flex:none"><img src="/assets/images/products/sneaker-urban-01-1.webp" alt="" style="width:100%;height:100%;object-fit:contain;padding:3px"></div>
+                    <div style="flex:1"><div style="font-size:10.5px;font-weight:800">Sapatilha Urban 01</div><div style="font-size:9px;color:var(--muted)">Areia · 41 · 1 un.</div></div>
+                    <div style="font-family:Sora;font-size:10.5px;font-weight:800">32 500 Kz</div>
+                  </div>
+                  <div class="divider" style="margin:7px 0"></div>
+                  <div class="row gap10">
+                    <div style="width:34px;height:34px;border-radius:10px;background:var(--image-bg);flex:none"><img src="/assets/images/products/headphones-studio-1.webp" alt="" style="width:100%;height:100%;object-fit:contain;padding:3px"></div>
+                    <div style="flex:1"><div style="font-size:10.5px;font-weight:800">Headphones Studio</div><div style="font-size:9px;color:var(--muted)">Preto · 1 un.</div></div>
+                    <div style="font-family:Sora;font-size:10.5px;font-weight:800">48 900 Kz</div>
+                  </div>
+                  <div class="divider" style="margin:7px 0"></div>
+                  <div class="row between" style="font-size:9.5px;color:var(--muted)"><span>Subtotal</span><span style="font-weight:700;color:var(--ink)">81 400 Kz</span></div>
+                  <div class="row between" style="font-size:9.5px;color:var(--muted);margin-top:3px"><span>Entrega padrão</span><span style="font-weight:700;color:var(--ink)">2 500 Kz</span></div>
+                </div>
+              </div>
+            </div>
+            <div style="flex:none;background:var(--surface);border-top:1px solid var(--line);padding:10px 20px 16px">
+              <div class="row gap12"><div><div class="micro" style="font-size:8px">Total</div><div class="price" style="font-size:17px">83 900 Kz</div></div><button class="btn btn-primary" style="flex:1;height:50px;font-size:12.5px"><span class="ms" style="font-size:17px">lock</span>Pagar 83 900 Kz</button></div>
+            </div>
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="caption">
+        <div class="cap-top"><span class="cap-num">04</span><span class="cap-title">Checkout</span><span class="cap-tag">P0</span></div>
+        <ul><li>Sessão ligada ao telefone e ao endereço certos.</li><li>Pagamento com contexto, revisão e termos.</li><li>Convidado é convidado a entrar, não a comprar às cegas.</li></ul>
+      </figcaption>
+    </figure>
+
+    <!-- 05 SELLER DASHBOARD -->
+    <figure class="mock" id="mock-seller" style="margin:0">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="phone-inner">
+          <div class="app">
+            <div class="statusbar"><span>9:41</span><span class="sb-icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+            <div class="content">
+              <div class="row between pad20" style="padding-top:6px">
+                <div><div class="h1" style="font-size:26px">Resumo</div><div class="small" style="font-size:10.5px;margin-top:2px">Hoje, 3 de dezembro</div></div>
+                <div class="avatar" style="width:42px;height:42px;font-size:13px;position:relative">KS<span style="position:absolute;right:0;bottom:1px;width:10px;height:10px;border-radius:50%;background:#2E9E6B;border:2px solid var(--canvas)"></span></div>
+              </div>
+              <div style="margin:15px 20px 0;border-radius:22px;background:var(--ink);color:var(--canvas);padding:16px;position:relative;overflow:hidden">
+                <div style="position:absolute;right:-30px;top:-50px;width:150px;height:150px;border-radius:50%;background:rgba(242,107,15,.18)"></div>
+                <div class="micro" style="color:#BDB6A7;font-size:8.5px">Receita este mês</div>
+                <div class="row between" style="align-items:flex-end;margin-top:3px"><div style="font-family:Sora;font-size:27px;font-weight:800;letter-spacing:-1px">1 240 000 Kz</div><span class="badge" style="background:rgba(46,158,107,.18);color:#8FE0B9;font-size:8px">+12%</span></div>
+                <div style="height:44px;margin-top:8px;position:relative">
+                  <svg viewBox="0 0 300 44" width="100%" height="44" preserveAspectRatio="none"><path d="M0 36 C22 33 28 27 48 29 S78 18 98 22 S128 30 148 20 S178 8 198 14 S228 6 248 10 S278 2 300 5" fill="none" stroke="#F26B0F" stroke-width="2.4" stroke-linecap="round"/><line x1="0" y1="43" x2="300" y2="43" stroke="rgba(255,255,255,.10)" stroke-width="1"/></svg>
+                </div>
+                <div class="row between" style="margin-top:4px"><span style="font-size:9px;color:#BDB6A7">Disponível para levantamento</span><span style="font-size:10px;font-weight:800">840 000 Kz</span></div>
+                <div class="row gap4" style="margin-top:10px;font-size:9.5px;font-weight:800;color:#F7C6A3">Ver finanças <span class="ms" style="font-size:14px">arrow_forward</span></div>
+              </div>
+              <div class="row gap8" style="padding:12px 20px 0">
+                <div class="card" style="flex:1;padding:10px 11px;border-radius:15px"><div class="row between"><span class="ms" style="font-size:16px;color:var(--ink)">receipt_long</span><span style="font-family:Sora;font-size:17px;font-weight:800">12</span></div><div style="font-size:8.5px;color:var(--muted);margin-top:5px">Pedidos</div></div>
+                <div class="card" style="flex:1;padding:10px 11px;border-radius:15px"><div class="row between"><span class="ms" style="font-size:16px;color:var(--orange-text)">schedule</span><span style="font-family:Sora;font-size:17px;font-weight:800">3</span></div><div style="font-size:8.5px;color:var(--muted);margin-top:5px">A preparar</div></div>
+                <div class="card" style="flex:1;padding:10px 11px;border-radius:15px"><div class="row between"><span class="ms" style="font-size:16px;color:var(--blue)">local_shipping</span><span style="font-family:Sora;font-size:17px;font-weight:800">2</span></div><div style="font-size:8.5px;color:var(--muted);margin-top:5px">A caminho</div></div>
+              </div>
+              <div class="row gap8" style="padding:12px 20px 0">
+                <button class="btn btn-primary" style="flex:1;height:48px;font-size:12px"><span class="ms" style="font-size:17px">add</span>Novo produto</button>
+                <button class="btn btn-outline" style="flex:1;height:48px;font-size:12px"><span class="ms" style="font-size:17px">receipt_long</span>Ver pedidos</button>
+              </div>
+              <div class="row between pad20" style="margin-top:18px"><div class="h2" style="font-size:16px">Precisam de atenção</div><span class="badge badge-orange" style="font-size:8px">3</span></div>
+              <div class="card row gap10" style="margin:9px 20px 0;padding:10px 11px;border-radius:15px">
+                <div style="width:36px;height:36px;border-radius:10px;background:var(--danger-soft);display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:18px;color:var(--danger)">inventory_2</span></div>
+                <div style="flex:1"><div style="font-size:10.5px;font-weight:800">Sapatilha Court 03</div><div style="font-size:9px;color:var(--danger);font-weight:700">Resta 1 unidade</div></div>
+                <span class="pill" style="background:var(--ink);color:var(--canvas);font-size:8.5px;padding:6px 9px">Repor</span>
+              </div>
+              <div class="card row gap10" style="margin:7px 20px 0;padding:10px 11px;border-radius:15px">
+                <div style="width:36px;height:36px;border-radius:10px;background:var(--orange-soft);display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:18px;color:var(--orange-text)">schedule</span></div>
+                <div style="flex:1"><div style="font-size:10.5px;font-weight:800">Pedido RZ-2048</div><div style="font-size:9px;color:var(--muted)">Isabel M. · 2 artigos</div></div>
+                <span class="pill" style="background:var(--orange);color:var(--ink);font-size:8.5px;padding:6px 9px">Marcar pronto</span>
+              </div>
+              <div class="card row gap10" style="margin:7px 20px 0;padding:10px 11px;border-radius:15px">
+                <div style="width:36px;height:36px;border-radius:10px;background:var(--sand);display:flex;align-items:center;justify-content:center"><span class="ms" style="font-size:18px;color:var(--muted)">pause</span></div>
+                <div style="flex:1"><div style="font-size:10.5px;font-weight:800">Bag Heshe</div><div style="font-size:9px;color:var(--muted)">Produto pausado há 2 dias</div></div>
+                <span class="pill" style="background:var(--card);border:1px solid var(--line);font-size:8.5px;padding:6px 9px">Ativar</span>
+              </div>
+              <div class="card row gap10" style="margin:12px 20px 0;padding:11px 12px;border-radius:15px;background:var(--green-soft);border-color:#C9DFD2">
+                <span class="ms" style="font-size:18px;color:var(--green)">storefront</span>
+                <div style="flex:1"><div style="font-size:10.5px;font-weight:800">Loja aberta</div><div style="font-size:9px;color:var(--muted)">Kota Studio · visível no marketplace</div></div>
+                <span class="link" style="font-size:9.5px">Ver loja</span>
+              </div>
+            </div>
+            <div class="nav">
+              <div class="nav-item active"><div class="nav-ico"><span class="ms fill">dashboard</span></div><span>Resumo</span></div>
+              <div class="nav-item"><div class="nav-ico"><span class="ms">inventory_2</span></div><span>Produtos</span></div>
+              <div class="nav-item"><div class="nav-ico" style="position:relative"><span class="ms">receipt_long</span><span class="nav-badge">3</span></div><span>Pedidos</span></div>
+              <div class="nav-item"><div class="nav-ico"><span class="ms">storefront</span></div><span>Loja</span></div>
+            </div>
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="caption">
+        <div class="cap-top"><span class="cap-num">05</span><span class="cap-title">Seller · Resumo</span><span class="cap-tag p1">P1</span></div>
+        <ul><li>Data real, receita separada e saldo disponível.</li><li>Ações de stock e pedidos no sítio da dor.</li><li>Hierarquia de dashboard, não só cartões iguais.</li></ul>
+      </figcaption>
+    </figure>
+
+    <!-- 06 SELLER PRODUCTS -->
+    <figure class="mock" id="mock-seller-products" style="margin:0">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="phone-inner">
+          <div class="app">
+            <div class="statusbar"><span>9:41</span><span class="sb-icons"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+            <div class="content">
+              <div class="row between pad20" style="padding-top:6px">
+                <div><div class="h1" style="font-size:26px">Produtos</div><div class="small" style="font-size:10.5px;margin-top:2px">12 produtos · Kota Studio</div></div>
+                <div class="avatar" style="width:42px;height:42px;font-size:13px">KS</div>
+              </div>
+              <div class="row gap7" style="padding:14px 20px 0">
+                <span class="badge badge-green" style="font-size:9px;padding:5px 8px"><span style="width:5px;height:5px;border-radius:50%;background:var(--green);display:inline-block"></span>9 ativos</span>
+                <span class="badge badge-red" style="font-size:9px;padding:5px 8px"><span style="width:5px;height:5px;border-radius:50%;background:var(--danger);display:inline-block"></span>2 esgotados</span>
+                <span class="badge badge-orange" style="font-size:9px;padding:5px 8px"><span style="width:5px;height:5px;border-radius:50%;background:var(--orange-text);display:inline-block"></span>1 pausado</span>
+              </div>
+              <div class="row gap8 pad20" style="margin-top:12px">
+                <div class="input row gap8" style="flex:1;height:44px;padding:0 12px"><span class="ms" style="font-size:18px">search</span><span style="font-size:11px;color:var(--muted-2);font-weight:600">Pesquisar produtos…</span></div>
+                <div class="icon-btn" style="width:44px;height:44px;border-radius:12px"><span class="ms" style="font-size:19px">tune</span></div>
+              </div>
+              <div class="card" style="margin:14px 20px 0;padding:0;overflow:hidden">
+                <div class="row gap10" style="padding:11px 12px">
+                  <div style="width:48px;height:48px;border-radius:12px;background:var(--image-bg);position:relative"><img src="/assets/images/products/sneaker-urban-01-1.webp" alt="" style="width:100%;height:100%;object-fit:contain;padding:4px"></div>
+                  <div style="flex:1"><div style="font-size:11px;font-weight:800">Sapatilha Urban 01</div><div style="font-size:9px;color:var(--muted);margin-top:1px">Areia · 39–43</div><div class="row gap8" style="margin-top:4px"><span class="badge badge-green" style="font-size:7px;padding:2px 5px">ATIVO</span><span style="font-size:9px;font-weight:800">32 500 Kz</span></div></div>
+                  <div style="text-align:right"><div style="font-size:9px;color:var(--muted)">Stock</div><div style="font-family:Sora;font-size:13px;font-weight:800">8</div><span class="ms" style="font-size:18px;color:var(--muted-2);margin-top:2px">more_vert</span></div>
+                </div>
+                <div class="divider"></div>
+                <div class="row gap10" style="padding:11px 12px;background:rgba(249,229,226,.35)">
+                  <div style="width:48px;height:48px;border-radius:12px;background:var(--image-bg);position:relative"><img src="/assets/images/products/sneaker-court-03-1.webp" alt="" style="width:100%;height:100%;object-fit:contain;padding:4px"></div>
+                  <div style="flex:1"><div style="font-size:11px;font-weight:800">Sapatilha Court 03</div><div style="font-size:9px;color:var(--muted);margin-top:1px">Branco · 40–44</div><div class="row gap8" style="margin-top:4px"><span class="badge badge-red" style="font-size:7px;padding:2px 5px">ESGOTADO</span><span style="font-size:9px;font-weight:800">29 000 Kz</span></div></div>
+                  <div style="text-align:right"><div style="font-size:9px;color:var(--danger);font-weight:800">Repor</div><div style="font-family:Sora;font-size:13px;font-weight:800;color:var(--danger)">0</div><span class="ms" style="font-size:18px;color:var(--muted-2);margin-top:2px">more_vert</span></div>
+                </div>
+                <div class="divider"></div>
+                <div class="row gap10" style="padding:11px 12px">
+                  <div style="width:48px;height:48px;border-radius:12px;background:var(--image-bg);position:relative"><img src="/assets/images/products/bag-heshe-1.webp" alt="" style="width:100%;height:100%;object-fit:contain;padding:4px"></div>
+                  <div style="flex:1"><div style="font-size:11px;font-weight:800">Bag Heshe</div><div style="font-size:9px;color:var(--muted);margin-top:1px">Castanho · Tamanho único</div><div class="row gap8" style="margin-top:4px"><span class="badge badge-orange" style="font-size:7px;padding:2px 5px">PAUSADO</span><span style="font-size:9px;font-weight:800">28 000 Kz</span></div></div>
+                  <div style="text-align:right"><div style="font-size:9px;color:var(--orange-text);font-weight:800">Ativar</div><div style="font-family:Sora;font-size:13px;font-weight:800">14</div><span class="ms" style="font-size:18px;color:var(--muted-2);margin-top:2px">more_vert</span></div>
+                </div>
+                <div class="divider"></div>
+                <div class="row gap10" style="padding:11px 12px">
+                  <div style="width:48px;height:48px;border-radius:12px;background:var(--image-bg);position:relative"><img src="/assets/images/products/headphones-studio-1.webp" alt="" style="width:100%;height:100%;object-fit:contain;padding:4px"></div>
+                  <div style="flex:1"><div style="font-size:11px;font-weight:800">Headphones Studio</div><div style="font-size:9px;color:var(--muted);margin-top:1px">Preto · Único</div><div class="row gap8" style="margin-top:4px"><span class="badge badge-green" style="font-size:7px;padding:2px 5px">ATIVO</span><span style="font-size:9px;font-weight:800">48 900 Kz</span></div></div>
+                  <div style="text-align:right"><div style="font-size:9px;color:var(--muted)">Stock</div><div style="font-family:Sora;font-size:13px;font-weight:800">5</div><span class="ms" style="font-size:18px;color:var(--muted-2);margin-top:2px">more_vert</span></div>
+                </div>
+                <div class="divider"></div>
+                <div class="row gap10" style="padding:11px 12px">
+                  <div style="width:48px;height:48px;border-radius:12px;background:var(--image-bg);position:relative"><img src="/assets/images/products/sunglasses-classic-1.webp" alt="" style="width:100%;height:100%;object-fit:contain;padding:4px"></div>
+                  <div style="flex:1"><div style="font-size:11px;font-weight:800">Sunglasses Classic</div><div style="font-size:9px;color:var(--muted);margin-top:1px">Preto · Único</div><div class="row gap8" style="margin-top:4px"><span class="badge badge-green" style="font-size:7px;padding:2px 5px">ATIVO</span><span style="font-size:9px;font-weight:800">19 500 Kz</span></div></div>
+                  <div style="text-align:right"><div style="font-size:9px;color:var(--muted)">Stock</div><div style="font-family:Sora;font-size:13px;font-weight:800">11</div><span class="ms" style="font-size:18px;color:var(--muted-2);margin-top:2px">more_vert</span></div>
+                </div>
+                <div class="divider"></div>
+                <div class="row gap10" style="padding:11px 12px">
+                  <div style="width:48px;height:48px;border-radius:12px;background:var(--image-bg);position:relative"><img src="/assets/images/products/watch-datejust-1.webp" alt="" style="width:100%;height:100%;object-fit:contain;padding:4px"></div>
+                  <div style="flex:1"><div style="font-size:11px;font-weight:800">Watch Datejust</div><div style="font-size:9px;color:var(--muted);margin-top:1px">Prata · 38 mm</div><div class="row gap8" style="margin-top:4px"><span class="badge badge-green" style="font-size:7px;padding:2px 5px">ATIVO</span><span style="font-size:9px;font-weight:800">76 000 Kz</span></div></div>
+                  <div style="text-align:right"><div style="font-size:9px;color:var(--muted)">Stock</div><div style="font-family:Sora;font-size:13px;font-weight:800">3</div><span class="ms" style="font-size:18px;color:var(--muted-2);margin-top:2px">more_vert</span></div>
+                </div>
+              </div>
+              <div class="row between pad20" style="margin-top:12px"><span class="small" style="font-size:9.5px">A mostrar 6 de 12</span><span class="link" style="font-size:9.5px">Ver mais</span></div>
+            </div>
+            <button style="position:absolute;right:20px;bottom:88px;width:54px;height:54px;border-radius:18px;background:var(--orange);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 20px rgba(242,107,15,.38);z-index:20"><span class="ms" style="font-size:26px">add</span></button>
+            <div class="nav">
+              <div class="nav-item"><div class="nav-ico"><span class="ms">dashboard</span></div><span>Resumo</span></div>
+              <div class="nav-item active"><div class="nav-ico"><span class="ms fill">inventory_2</span></div><span>Produtos</span></div>
+              <div class="nav-item"><div class="nav-ico" style="position:relative"><span class="ms">receipt_long</span><span class="nav-badge">3</span></div><span>Pedidos</span></div>
+              <div class="nav-item"><div class="nav-ico"><span class="ms">storefront</span></div><span>Loja</span></div>
+            </div>
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="caption">
+        <div class="cap-top"><span class="cap-num">06</span><span class="cap-title">Seller · Produtos</span><span class="cap-tag">P0</span></div>
+        <ul><li>CRUD real, com editar, pausar, repor e apagar.</li><li>Estados de stock e pausa visíveis na lista.</li><li>Filtros, pesquisa e paginação desde o primeiro dia.</li></ul>
+      </figcaption>
+    </figure>
+
+  </div>
+
+  <div class="footer-note">
+    <p><b>Direção recomendada.</b> Esta proposta mantém a identidade RIZZ — canvas quente, tinta, laranja, Sora + Manrope — e corrige o que impedia uma boa experiência: contraste, tamanhos mínimos, alvos de toque, estados reais e fluxos que cumprem a promessa. A próxima etapa desdobra Perfil/Convidado, Notificações, Encomendas, Detalhe, Favoritos, Carteira, Endereços, Definições, Cupões, Ajuda e os restantes ecrãs do vendedor.</p>
+    <div class="next-pills"><span>Perfil / Convidado</span><span>Notificações</span><span>Encomendas</span><span>Detalhe</span><span>Favoritos</span><span>Carteira</span><span>Endereços</span><span>Definições</span><span>Cupões</span><span>Ajuda</span><span>Seller · Pedidos</span><span>Seller · Loja</span><span>Novo produto</span></div>
+  </div>
+</div>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const screen = params.get('s');
+  if (screen && screen !== 'board') {
+    document.body.classList.add('single');
+    const el = document.getElementById('mock-' + screen);
+    if (el) el.classList.add('selected');
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => document.body.classList.add('fonts-ready'));
+  }
+</script>
+</body>
+</html>
