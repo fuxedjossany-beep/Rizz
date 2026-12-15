@@ -111,6 +111,7 @@ lib/
 │   └── app_shell.dart        # StatefulShellRoute scaffold with cart badge
 ├── core/
 │   ├── theme/                # Colours + Material 3 theme + typography
+│   ├── supabase/             # Cloud client, project config and init
 │   ├── utils/formatters.dart # Kwanza currency, dates, pluralisation
 │   ├── utils/photo_picker.dart # Device photo → compact data URI
 │   └── widgets/              # Reusable UI (cards, chips, buttons, nav, sheets)
@@ -292,7 +293,9 @@ route is unavailable. Detail routes are pushed above the shell.
   panel, double black handles with grommets, orange smile, sparkles, sun and
   arcs.
 
-All data is local — there is no backend or network dependency at runtime.
+All marketplace data is local — there is no backend or network dependency at
+runtime. The Supabase client is started when a project is configured, but the
+screens do not read or write it yet.
 
 ---
 
@@ -322,6 +325,26 @@ The release web build is served from `build/web` (for example with
 
 The Android APK is written to
 `build/app/outputs/flutter-apk/app-release.apk`.
+
+### Supabase
+
+The app starts the Supabase client at launch (`lib/core/supabase/`) and falls
+back to local-only when the network or the project is unavailable. Nothing in
+the current UI depends on it yet: accounts, stores, products and orders still
+live in `SharedPreferences`, so the marketplace opens offline.
+
+- **Project:** `https://aoshfdkhecrmtfihzlus.supabase.co`
+- **Key:** `sb_publishable_…` in `lib/core/supabase/supabase_config.dart`. It is
+  a publishable client key, protected by row level security; rotate it in the
+  Supabase dashboard if needed.
+- **Another project:** build with
+  `--dart-define=SUPABASE_URL=… --dart-define=SUPABASE_PUBLISHABLE_KEY=…`.
+
+The tables are in [`supabase/schema.sql`](supabase/schema.sql): profiles, stores,
+products and orders, with RLS and a trigger that creates the profile when a user
+signs up. Apply it once in **SQL Editor** on an empty project. Wiring the state
+layer to read and write these tables is the next step; the schema already
+matches the app's ids and payloads (`text` ids, `jsonb` order items).
 
 > The release build currently uses the **debug signing key** (see
 > `android/app/build.gradle.kts`) so it can be sideloaded for testing. Generate a
@@ -354,9 +377,10 @@ Test coverage includes:
 
 ## Notes & limitations
 
-- **Auth is local to the device.** The account registry maps a phone number to
-  its name and store; credentials are not verified against a server. Swap
-  `AuthController` for a real API when a backend exists.
+- **Auth is local to the device.** The account registry maps an account key to
+  its name and store; credentials are not verified against a server. The
+  Supabase client is initialised but local accounts do not create Supabase
+  sessions yet. Swap `AuthController` for a real API when a backend exists.
 - **Stores are real within the app.** Creating a store generates a unique id,
   persists it in `rizz.stores.v1`, and opens selling immediately. There is no
   review step or shared seeded store behind the scenes.

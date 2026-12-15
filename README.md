@@ -1,39 +1,52 @@
-# Welcome to your Base44 project
+# RIZZ
 
-## About
+Marketplace de moda urbana, tecnologia e acessórios para Angola. Duas
+superfícies na mesma conta: comprar e vender.
 
-View and Edit your app on [Base44.com](http://Base44.com)
+- **`rizz_app/`** — a aplicação Flutter (Android, web, iOS), v1.7.0. É o produto:
+  catálogo, carrinho, checkout, encomendas, carteira e espaço de vendedor, com
+  contas locais e persistência no dispositivo.
+- **`rizz_app/supabase/schema.sql`** — tabelas, políticas e trigger do projecto
+  Supabase (perfis, lojas, produtos, encomendas).
+- **Raiz** — configuração e esquema do protótipo web (Vite/Base44) que antecedeu
+  a app Flutter.
 
-This project contains everything you need to run your app locally.
+## Aplicação Flutter
 
-## Edit the code in your local development environment
+Requer Flutter 3.47+ / Dart 3.13+.
 
-Any change pushed to the repo will also be reflected in the Base44 Builder.
-
-## Prerequisites
-
-1. Clone the repository using the project's Git URL
-2. Navigate to the project directory
-3. Install dependencies: `npm install`
-4. Create an `.env.local` file and set the right environment variables
-
+```bash
+cd rizz_app
+flutter pub get
+flutter run -d chrome        # ou: flutter run
+flutter test                 # 55 testes
+flutter analyze              # sem problemas
+flutter build apk --release  # build/app/outputs/flutter-apk/app-release.apk
+flutter build web --release  # build/web
 ```
-VITE_BASE44_APP_ID=your_app_id
-VITE_BASE44_APP_BASE_URL=your_backend_url
 
-e.g.
-VITE_BASE44_APP_ID=cbef744a8545c389ef439ea6
-VITE_BASE44_APP_BASE_URL=https://my-to-do-list-81bfaad7.base44.app
-```
+O README detalhado (arquitectura, ecrãs, estado, capturas) está em
+[`rizz_app/README.md`](rizz_app/README.md).
 
-Run the app: `npm run dev`
+## Supabase
 
-## Publish your changes
+O cliente arranca no lançamento (`rizz_app/lib/core/supabase/`) e a app
+continua offline-first: se a rede ou o projecto falharem, o marketplace abre
+na mesma com os dados locais.
 
-Open [Base44.com](http://Base44.com) and click on Publish.
+1. No painel do Supabase, abre **SQL Editor** e corre
+   [`rizz_app/supabase/schema.sql`](rizz_app/supabase/schema.sql) uma vez.
+2. A URL e a chave publicável estão em
+   `rizz_app/lib/core/supabase/supabase_config.dart`. Para outro projecto:
+   `flutter run --dart-define=SUPABASE_URL=… --dart-define=SUPABASE_PUBLISHABLE_KEY=…`.
 
-## Docs & Support
+A chave é publicável por desenho; a protecção vem das políticas RLS do schema.
+A sincronização das telas com as tabelas é o passo seguinte — o schema já usa
+os ids e os payloads da app.
 
-Documentation: [https://docs.base44.com/Integrations/Using-GitHub](https://docs.base44.com/Integrations/Using-GitHub)
+## Estado actual
 
-Support: [https://app.base44.com/support](https://app.base44.com/support)
+- Entrada única com arte própria; Google, Apple e telefone com fluxos separados.
+- Splash claro com o logótipo “rizz” animado (o “r” primeiro).
+- Lojas reais e isoladas por conta, envio/entregas e promoções por loja.
+- 55 testes, `flutter analyze` limpo.
